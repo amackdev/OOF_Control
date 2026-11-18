@@ -133,7 +133,6 @@ class DisplayFragment : Fragment() {
             binding.cardBlspoof.visibility = visibility
             binding.cardKeybox.visibility = visibility
             binding.cardSpoofProvider.visibility = visibility
-            binding.cardDisableFlagSecure.visibility = visibility
             binding.cardUnlimphotos.visibility = visibility
             binding.cardSpoofInfo.visibility = visibility
             binding.tvSpoofingSection.visibility = visibility
@@ -153,7 +152,6 @@ class DisplayFragment : Fragment() {
         binding.cardBlspoof.visibility = View.GONE
         binding.cardKeybox.visibility = View.GONE
         binding.cardSpoofProvider.visibility = View.GONE
-        binding.cardDisableFlagSecure.visibility = View.GONE
         binding.cardUnlimphotos.visibility = View.GONE
         binding.cardSpoofInfo.visibility = View.GONE
         binding.tvSpoofingSection.visibility = View.GONE
