@@ -81,14 +81,6 @@ class BootReceiver : BroadcastReceiver() {
             if (prefs.batteryStatsEnabled) {
                 try { ChargingControlService.startStatsOnly(context) } catch (_: Exception) { }
             }
-            if (prefs.gameServiceEnabled) {
-                try {
-                    val gmIntent = Intent(context, GameModeService::class.java).apply {
-                        action = GameModeService.ACTION_START
-                    }
-                    context.startForegroundService(gmIntent)
-                } catch (_: Exception) { }
-            }
 
         } catch (e: Exception) {
             Log.e(TAG, "Error during boot initialization", e)

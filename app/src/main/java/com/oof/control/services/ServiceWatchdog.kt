@@ -6,7 +6,6 @@ import android.app.job.JobScheduler
 import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
-import android.content.Intent
 import android.util.Log
 import com.oof.control.utils.PrefsManager
 
@@ -21,11 +20,6 @@ class ServiceWatchdog : JobService() {
         try {
             if (prefs.chargingServiceEnabled) SmartChargingService.start(this)
             if (prefs.batteryStatsEnabled) ChargingControlService.startStatsOnly(this)
-            if (prefs.gameServiceEnabled) {
-                startForegroundService(Intent(this, GameModeService::class.java).apply {
-                    action = GameModeService.ACTION_START
-                })
-            }
         } catch (e: Exception) {
             Log.e(TAG, "Watchdog could not restart a service", e)
         }

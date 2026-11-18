@@ -24,7 +24,6 @@ import com.google.android.material.color.DynamicColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.oof.control.databinding.ActivityMainBinding
 import com.oof.control.fragments.*
-import com.oof.control.services.GameModeService
 import com.oof.control.services.ChargingControlService
 import com.oof.control.utils.*
 import kotlinx.coroutines.delay
@@ -41,7 +40,7 @@ class MainActivity : AppCompatActivity() {
         private const val WRITE_SETTINGS_REQUEST_CODE = 1002
     }
 
-    private val navOrder = listOf(R.id.nav_display, R.id.nav_performance, R.id.nav_game_mode, R.id.nav_charging, R.id.nav_about)
+    private val navOrder = listOf(R.id.nav_display, R.id.nav_performance, R.id.nav_charging, R.id.nav_about)
     private var currentNavId = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -86,12 +85,6 @@ class MainActivity : AppCompatActivity() {
                 try {
                     if (prefs.chargingServiceEnabled) ChargingControlService.startChargingOnly(this@MainActivity)
                     if (prefs.batteryStatsEnabled) ChargingControlService.startStatsOnly(this@MainActivity)
-                    if (prefs.gameServiceEnabled) {
-                        val gmIntent = Intent(this@MainActivity, GameModeService::class.java).apply {
-                            action = GameModeService.ACTION_START
-                        }
-                        startForegroundService(gmIntent)
-                    }
                 } catch (e: Exception) { Log.e(TAG, "Failed to start services", e) }
             }
         } catch (e: Exception) {
@@ -103,14 +96,13 @@ class MainActivity : AppCompatActivity() {
     private fun setupViewPager() {
         binding.viewPager.offscreenPageLimit = 5 // Keep all fragments in memory
         binding.viewPager.adapter = object : FragmentStateAdapter(this) {
-            override fun getItemCount(): Int = 5
+            override fun getItemCount(): Int = 4
             override fun createFragment(position: Int): Fragment {
                 return when (position) {
                     0 -> DisplayFragment()
                     1 -> PerformanceFragment()
-                    2 -> GameModeFragment()
-                    3 -> ChargingFragment()
-                    4 -> AboutFragment()
+                    2 -> ChargingFragment()
+                    3 -> AboutFragment()
                     else -> DisplayFragment()
                 }
             }
@@ -128,7 +120,6 @@ class MainActivity : AppCompatActivity() {
         val navItems = listOf(
             NavigationItem(R.id.nav_display, binding.navDisplay),
             NavigationItem(R.id.nav_performance, binding.navPerformance),
-            NavigationItem(R.id.nav_game_mode, binding.navGameMode),
             NavigationItem(R.id.nav_charging, binding.navCharging),
             NavigationItem(R.id.nav_about, binding.navAbout)
         )
@@ -148,7 +139,6 @@ class MainActivity : AppCompatActivity() {
         val navItems = listOf(
             NavigationItemData(R.id.nav_display, binding.navIndicatorDisplay, binding.navIconDisplay),
             NavigationItemData(R.id.nav_performance, binding.navIndicatorPerformance, binding.navIconPerformance),
-            NavigationItemData(R.id.nav_game_mode, binding.navIndicatorGameMode, binding.navIconGameMode),
             NavigationItemData(R.id.nav_charging, binding.navIndicatorCharging, binding.navIconCharging),
             NavigationItemData(R.id.nav_about, binding.navIndicatorAbout, binding.navIconAbout)
         )
