@@ -11,7 +11,6 @@ object MiuiTouchFeature {
     private const val TAG = "MiuiTouchFeature"
 
     // ── Touch mode IDs ─────────────────────────────────────────────────
-    const val TOUCH_GAME_MODE               = TouchConstants.MODE_GAME_MODE
     const val TOUCH_ACTIVE_MODE             = TouchConstants.MODE_ACTIVE
     const val TOUCH_UP_THRESHOLD            = TouchConstants.MODE_UP_THRESHOLD
     const val TOUCH_TOLERANCE               = TouchConstants.MODE_TOLERANCE
@@ -48,8 +47,7 @@ object MiuiTouchFeature {
     fun setModeValue(touchId: Int, mode: Int, value: Int): Boolean {
         Log.d(TAG, "setModeValue(touchId=\$touchId, mode=\$mode, value=\$value)")
         modeCache[mode] = value
-        // The GameModeManager now batch-writes settings, but for isolated calls,
-        // we can trigger a write of the current cache here.
+        // Trigger a write of the current cache here.
         DaemonConfigWriter.writeConfig(modeCache, null)
         return true
     }
@@ -64,7 +62,6 @@ object MiuiTouchFeature {
     fun getModeDefaultValue(touchId: Int, mode: Int): Int {
         // Fallback default values
         return when (mode) {
-            TOUCH_GAME_MODE -> 0
             TOUCH_ACTIVE_MODE -> 0
             TOUCH_UP_THRESHOLD -> 0
             TOUCH_TOLERANCE -> 0

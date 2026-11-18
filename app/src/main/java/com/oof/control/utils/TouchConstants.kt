@@ -31,7 +31,6 @@ object TouchConstants {
     const val CMD_SET_LONG_VALUE = 7
 
     // DATA_MODE ids (enum common_data_mode)
-    const val MODE_GAME_MODE     = 0
     const val MODE_ACTIVE        = 1
     const val MODE_UP_THRESHOLD  = 2
     const val MODE_TOLERANCE     = 3

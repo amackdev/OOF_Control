@@ -93,34 +93,6 @@
                     app:tint="@color/text_secondary" />
             </FrameLayout>
 
-            <!-- Item 3: Game Mode -->
-            <FrameLayout
-                android:id="@+id/nav_game_mode"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:background="@drawable/nav_item_background"
-                android:clipChildren="false">
-
-                <View
-                    android:id="@+id/nav_indicator_game_mode"
-                    android:layout_width="44dp"
-                    android:layout_height="32dp"
-                    android:layout_gravity="center"
-                    android:visibility="invisible"
-                    android:background="@drawable/nav_indicator_bg" />
-
-                <ImageView
-                    android:id="@+id/nav_icon_game_mode"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_gamepad"
-                    app:tint="@color/text_secondary" />
-            </FrameLayout>
-
             <!-- Item 4: Charging -->
             <FrameLayout
                 android:id="@+id/nav_charging"
