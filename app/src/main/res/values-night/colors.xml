@@ -3,7 +3,7 @@
     <!-- MacroFactor-style Base (Dark Mode) -->
     <color name="background">#0D0A1F</color>
     <color name="surface">#1F1A3D</color>
-    <color name="card_background">#14FFFFFF</color>
+    <color name="card_background">#0FFFFFFF</color>
     <color name="surface_dim">#14102B</color>
 
     <!-- Refined Text Hierarchy -->
@@ -45,7 +45,7 @@
 
     <!-- Nav & UI Elements -->
     <color name="bottom_nav_color">#A0A0A5</color>
-    <color name="nav_indicator">#40A98BFF</color>
+    <color name="nav_indicator">#4DA98BFF</color>
 
     <!-- Custom Icon backgrounds -->
     <color name="icon_bg_blue">#1F8B5CF6</color>
@@ -65,14 +65,17 @@
     <color name="segment_default_bg">@android:color/transparent</color>
 
     <!-- Glass UI -->
-    <color name="bg_top">#1B1442</color>
-    <color name="bg_mid">#0D0A1F</color>
-    <color name="bg_bottom">#0A1530</color>
-    <color name="glow_a">#667B5CFF</color>
-    <color name="glow_b">#40FF7F6B</color>
+    <color name="bg_top">#0A0620</color>
+    <color name="bg_mid">#000000</color>
+    <color name="bg_bottom">#00040C</color>
+    <color name="glow_a">#4D7B5CFF</color>
+    <color name="glow_b">#2EFF7F6B</color>
     <color name="glass_hi">#26FFFFFF</color>
     <color name="glass_lo">#08FFFFFF</color>
-    <color name="dialog_bg">#1F1A3D</color>
-    <color name="nav_glass">#F21A1538</color>
-    <color name="glow_c">#404D8BFF</color>
+    <color name="dialog_bg">#15111F</color>
+    <color name="nav_glass">#A61A1530</color>
+    <color name="glow_c">#2E4D8BFF</color>
+    <color name="nav_icon_active">#FFFFFFFF</color>
+    <color name="nav_icon_inactive">#99FFFFFF</color>
+    <color name="nav_border">#33FFFFFF</color>
 </resources>

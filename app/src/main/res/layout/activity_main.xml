@@ -26,7 +26,7 @@
         app:cardCornerRadius="34dp"
         app:cardElevation="0dp"
         app:strokeWidth="1dp"
-        app:strokeColor="@color/glass_border"
+        app:strokeColor="@color/nav_border"
         app:cardBackgroundColor="@color/nav_glass">
 
         <LinearLayout
@@ -63,7 +63,7 @@
                     android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_display"
-                    app:tint="@color/text_primary" />
+                    app:tint="@color/nav_icon_active" />
             </FrameLayout>
 
             <!-- Item 2: Performance -->
@@ -91,7 +91,7 @@
                     android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_performance"
-                    app:tint="@color/text_secondary" />
+                    app:tint="@color/nav_icon_inactive" />
             </FrameLayout>
 
             <!-- Item 3: Game Mode -->
@@ -119,7 +119,7 @@
                     android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_gamepad"
-                    app:tint="@color/text_secondary" />
+                    app:tint="@color/nav_icon_inactive" />
             </FrameLayout>
 
             <!-- Item 4: Charging -->
@@ -147,7 +147,7 @@
                     android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_charging"
-                    app:tint="@color/text_secondary" />
+                    app:tint="@color/nav_icon_inactive" />
             </FrameLayout>
 
             <!-- Item 5: About -->
@@ -175,7 +175,7 @@
                     android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_about"
-                    app:tint="@color/text_secondary" />
+                    app:tint="@color/nav_icon_inactive" />
             </FrameLayout>
 
         </LinearLayout>

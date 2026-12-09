@@ -158,7 +158,7 @@ class MainActivity : AppCompatActivity() {
             other.indicator.visibility = if (isActive) android.view.View.VISIBLE else android.view.View.INVISIBLE
             other.icon.imageTintList = ContextCompat.getColorStateList(
                 this,
-                if (isActive) R.color.text_primary else R.color.text_secondary
+                if (isActive) R.color.nav_icon_active else R.color.nav_icon_inactive
             )
         }
     }

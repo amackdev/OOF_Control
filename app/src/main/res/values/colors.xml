@@ -7,7 +7,7 @@
     <color name="surface_dim">#ECE8F7</color>
 
     <!-- Refined Text Hierarchy -->
-    <color name="text_primary">#1E1A4D</color>
+    <color name="text_primary">#12102B</color>
     <color name="text_secondary">#6F6B93</color>
     <color name="text_tertiary">#A09DBF</color>
 
@@ -73,6 +73,9 @@
     <color name="glass_hi">#B3FFFFFF</color>
     <color name="glass_lo">#33FFFFFF</color>
     <color name="dialog_bg">#FFFFFF</color>
-    <color name="nav_glass">#E6FFFFFF</color>
+    <color name="nav_glass">#CCFFFFFF</color>
     <color name="glow_c">#66A9C4F0</color>
+    <color name="nav_icon_active">#12102B</color>
+    <color name="nav_icon_inactive">#6F6B93</color>
+    <color name="nav_border">#99FFFFFF</color>
 </resources>
