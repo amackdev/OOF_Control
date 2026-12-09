@@ -33,10 +33,14 @@ class SmartChargingService : Service() {
         private const val IDLE_INTERVAL = 10_000L  // 10 seconds when not charging
         const val CHARGE_LIMIT_HYSTERESIS = 5
         
+        private const val NOTIF_CHANNEL = "smart_charging_service"
+        private const val NOTIF_ID = 2002
+
         fun start(context: Context) {
             try {
                 val intent = Intent(context, SmartChargingService::class.java)
-                context.startService(intent)
+                // A foreground service is not killed by the OEM background limits like a plain service
+                context.startForegroundService(intent)
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to start service", e)
             }
@@ -56,6 +60,7 @@ class SmartChargingService : Service() {
         super.onCreate()
         Log.d(TAG, "SmartChargingService created")
         prefs = PrefsManager(this)
+        enterForeground()
     }
     
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -70,6 +75,38 @@ class SmartChargingService : Service() {
     }
     
     override fun onBind(intent: Intent?): IBinder? = null
+
+    /** Swiping the app away must not end charging control: start again. */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        start(applicationContext)
+        super.onTaskRemoved(rootIntent)
+    }
+
+    // Minimal-importance notification: no status bar icon, no sound, only needed to keep the service alive
+    private fun enterForeground() {
+        val nm = getSystemService(android.app.NotificationManager::class.java)
+        nm.createNotificationChannel(
+            android.app.NotificationChannel(NOTIF_CHANNEL, "Charging control", android.app.NotificationManager.IMPORTANCE_MIN).apply {
+                description = "Keeps the charging control running"
+                setShowBadge(false)
+            }
+        )
+        val notification = android.app.Notification.Builder(this, NOTIF_CHANNEL)
+            .setContentTitle("Charging control")
+            .setContentText("Running")
+            .setSmallIcon(com.oof.control.R.drawable.ic_notification)
+            .setOngoing(true)
+            .build()
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 34) {
+                startForeground(NOTIF_ID, notification, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+            } else {
+                startForeground(NOTIF_ID, notification)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Could not enter foreground", e)
+        }
+    }
     
     override fun onDestroy() {
         serviceJob?.cancel()

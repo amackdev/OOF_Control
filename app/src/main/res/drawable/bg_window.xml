@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="270" android:startColor="@color/bg_top"
+                android:centerColor="@color/bg_mid" android:endColor="@color/bg_bottom" />
+        </shape>
+    </item>
+    <!-- glow, top left: fades to transparent at the edge of its box (radius = half of the box) -->
+    <item android:top="-120dp" android:left="-200dp" android:right="40dp" android:bottom="380dp">
+        <shape android:shape="rectangle">
+            <gradient android:type="radial" android:gradientRadius="50%"
+                android:startColor="@color/glow_a" android:endColor="#00000000" />
+        </shape>
+    </item>
+    <!-- glow, bottom right -->
+    <item android:top="480dp" android:left="40dp" android:right="-200dp" android:bottom="-160dp">
+        <shape android:shape="rectangle">
+            <gradient android:type="radial" android:gradientRadius="50%"
+                android:startColor="@color/glow_b" android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>

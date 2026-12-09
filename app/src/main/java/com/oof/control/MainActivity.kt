@@ -80,6 +80,7 @@ class MainActivity : AppCompatActivity() {
 
             checkDeviceSupport()
 
+            com.oof.control.services.ServiceWatchdog.schedule(this)
             lifecycleScope.launch {
                 delay(1000)
                 try {

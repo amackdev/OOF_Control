@@ -31,7 +31,11 @@ class BootReceiver : BroadcastReceiver() {
             intent.action == "android.intent.action.QUICKBOOT_POWERON") {
             
             val prefs = PrefsManager(context)
-            
+
+            // The services and the watchdog do not depend on "apply on boot" or on the settings below
+            ServiceWatchdog.schedule(context)
+            try { if (prefs.chargingServiceEnabled) SmartChargingService.start(context) } catch (_: Exception) { }
+
             if (!prefs.applyOnBoot) {
                 Log.i(TAG, "Apply on boot is disabled")
                 return

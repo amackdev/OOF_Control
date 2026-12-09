@@ -11,9 +11,10 @@
 
     <!-- Bold Dashboard Title -->
     <style name="TextAppearance.OOFControl.PageTitle" parent="TextAppearance.Material3.HeadlineMedium">
-        <item name="android:textSize">32sp</item>
+        <item name="android:textSize">34sp</item>
         <item name="android:textColor">@color/text_primary</item>
-        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
     </style>
     
     <!-- MacroStats Titles -->
@@ -46,5 +47,14 @@
     <style name="Widget.OOFControl.NavDrawer.Indicator" parent="">
         <item name="android:color">@color/segment_selected_bg</item>
         <item name="shapeAppearance">@style/ShapeAppearance.OOFControl.Pill</item>
+    </style>
+
+    <!-- Segmented buttons: the selected one is filled with the accent color -->
+    <style name="Widget.OOFControl.Segment" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/segment_bg</item>
+        <item name="android:textColor">@color/segment_text</item>
+        <item name="strokeColor">@color/glass_border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textSize">15sp</item>
     </style>
 </resources>

@@ -152,9 +152,9 @@ class GameModeService : Service() {
                 return START_NOT_STICKY
             }
             isRunning = true
+            // Stay in the foreground: dropping it right away made this a plain background service that the OEM
+            // background limits kill. The channel is minimal importance, so nothing is shown in the status bar.
             startForeground(NOTIF_ID, buildSilentNotification())
-            @Suppress("DEPRECATION")
-            stopForeground(true)   // remove the notification immediately
             monitorHandler.post(pollRunnable)
             Log.i(TAG, "GameModeService started — UsageEvents polling at ${POLL_MS}ms")
         }
@@ -186,7 +186,7 @@ class GameModeService : Service() {
 
     private fun createNotificationChannel() {
         val ch = NotificationChannel(
-            NOTIF_CHANNEL, "Game Mode", NotificationManager.IMPORTANCE_NONE
+            NOTIF_CHANNEL, "Game Mode", NotificationManager.IMPORTANCE_MIN
         ).apply {
             description = "Game mode monitor"
             setShowBadge(false)

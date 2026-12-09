@@ -21,11 +21,13 @@
         <item name="android:colorBackground">@color/background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowBackground">@color/background</item>
+        <item name="android:windowBackground">@drawable/bg_window</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
         
         <item name="materialSwitchStyle">@style/Widget.OOFControl.MaterialSwitch</item>
         <item name="materialCardViewStyle">@style/Widget.OOFControl.Card</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.OOFControl.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.OOFControl.Dialog</item>
     </style>
 </resources>
