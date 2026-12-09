@@ -86,17 +86,17 @@ class OpenArcProgressBar @JvmOverloads constructor(
         // So gradient positions 0.0–0.75 map to the visible arc.
 
         val arcColors = intArrayOf(
-            Color.parseColor("#1A2B83FF"),  // 0.00 — arc start
-            Color.parseColor("#332B83FF"),  // 0.10
-            Color.parseColor("#2B83FF"),    // 0.25
-            Color.parseColor("#2B83FF"),    // 0.45
-            Color.parseColor("#7DB4FF"),    // 0.60
-            Color.parseColor("#DDEBFF"),    // 0.70
-            Color.parseColor("#FFFFFF"),    // 0.75 — arc end
+            Color.parseColor("#1AF472B6"),  // 0.00 — arc start
+            Color.parseColor("#33F472B6"),  // 0.10
+            Color.parseColor("#F472B6"),    // 0.25
+            Color.parseColor("#F472B6"),    // 0.45
+            Color.parseColor("#B565D6"),    // 0.60
+            Color.parseColor("#7C4DDB"),    // 0.70
+            Color.parseColor("#6D3FD0"),    // 0.75 — arc end
             Color.parseColor("#00FFFFFF"),  // 0.76 — transparent gap
             Color.parseColor("#00FFFFFF"),  // 0.97 — transparent gap
-            Color.parseColor("#1A2B83FF"),  // 0.98 — start cap backwards extension
-            Color.parseColor("#1A2B83FF"),  // 1.00 — start cap backwards extension
+            Color.parseColor("#1AF472B6"),  // 0.98 — start cap backwards extension
+            Color.parseColor("#1AF472B6"),  // 1.00 — start cap backwards extension
         )
 
         val arcPositions = floatArrayOf(
@@ -123,8 +123,8 @@ class OpenArcProgressBar @JvmOverloads constructor(
 
         // Glow uses the same shape but lower opacity
         val glowColors = intArrayOf(
-            Color.parseColor("#332B83FF"),  // 0.00
-            Color.parseColor("#332B83FF"),  // 0.10
+            Color.parseColor("#33F472B6"),  // 0.00
+            Color.parseColor("#33F472B6"),  // 0.10
             Color.parseColor("#404285F4"),  // 0.25
             Color.parseColor("#664285F4"),  // 0.45
             Color.parseColor("#668AB4F8"),  // 0.60
@@ -132,8 +132,8 @@ class OpenArcProgressBar @JvmOverloads constructor(
             Color.parseColor("#66FFFFFF"),  // 0.75
             Color.parseColor("#00FFFFFF"),  // 0.76
             Color.parseColor("#00FFFFFF"),  // 0.97
-            Color.parseColor("#332B83FF"),  // 0.98
-            Color.parseColor("#332B83FF"),  // 1.00
+            Color.parseColor("#33F472B6"),  // 0.98
+            Color.parseColor("#33F472B6"),  // 1.00
         )
 
         val glowGradient = SweepGradient(cx, cy, glowColors, arcPositions)

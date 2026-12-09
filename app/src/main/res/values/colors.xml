@@ -1,77 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- MacroFactor-style Base (Light Mode) -->
-    <color name="background">#F2F4F9</color>
+    <color name="background">#F4F2FB</color>
     <color name="surface">#FFFFFF</color>
-    <color name="card_background">#B3FFFFFF</color>
-    <color name="surface_dim">#E9ECF3</color>
+    <color name="card_background">#A6FFFFFF</color>
+    <color name="surface_dim">#ECE8F7</color>
 
     <!-- Refined Text Hierarchy -->
-    <color name="text_primary">#12141A</color>
-    <color name="text_secondary">#5F6573</color>
-    <color name="text_tertiary">#8C92A0</color>
+    <color name="text_primary">#1E1A4D</color>
+    <color name="text_secondary">#6F6B93</color>
+    <color name="text_tertiary">#A09DBF</color>
 
     <!-- Base colors -->
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
 
     <!-- Vibrant Macro Accents -->
-    <color name="accent">#1F7BFF</color> <!-- Blue -->
-    <color name="accent_vibrant">#5AA2FF</color>
-    <color name="blue">#2B83FF</color>
-    <color name="purple">#5AA2FF</color>
-    <color name="pink">#8FC0FF</color>
-    <color name="orange">#7FB6FF</color>
-    <color name="yellow">#A9D0FF</color>
-    <color name="green">#4C9BFF</color>
+    <color name="accent">#7C4DDB</color> <!-- Blue -->
+    <color name="accent_vibrant">#A06BEA</color>
+    <color name="blue">#7C8CF8</color>
+    <color name="purple">#8B5CF6</color>
+    <color name="pink">#F472B6</color>
+    <color name="orange">#FFA48A</color>
+    <color name="yellow">#FFC9A8</color>
+    <color name="green">#8B5CF6</color>
 
     <!-- Semantic Status Colors -->
-    <color name="state_charging">#2B83FF</color>
-    <color name="state_healthy">#4C9BFF</color>
+    <color name="state_charging">#7C4DDB</color>
+    <color name="state_healthy">#8B5CF6</color>
     <color name="state_idle">#75757A</color>
     
     <!-- Stats Bars -->
-    <color name="bar_protein">#8FC0FF</color> <!-- Orange/Red -->
-    <color name="bar_fat">#5AA2FF</color> <!-- Yellow -->
-    <color name="bar_carbs">#2B83FF</color> <!-- Green -->
-    <color name="bar_track">#14000000</color> <!-- Light gray track -->
+    <color name="bar_protein">#FFA48A</color> <!-- Orange/Red -->
+    <color name="bar_fat">#F472B6</color> <!-- Yellow -->
+    <color name="bar_carbs">#8B5CF6</color> <!-- Green -->
+    <color name="bar_track">#1A1E1A4D</color> <!-- Light gray track -->
 
     <!-- Glassmorphism / Overlays (Simplified for clean aesthetic) -->
-    <color name="glass_white">#B3FFFFFF</color>
-    <color name="glass_border">#33FFFFFF</color>
+    <color name="glass_white">#A6FFFFFF</color>
+    <color name="glass_border">#CCFFFFFF</color>
 
     <!-- Arc gauge -->
-    <color name="arc_track">#14000000</color>
+    <color name="arc_track">#141E1A4D</color>
 
     <!-- Nav & UI Elements -->
     <color name="bottom_nav_color">#75757A</color>
-    <color name="nav_indicator">#261F7BFF</color>
+    <color name="nav_indicator">#33B7A5FF</color>
 
     <!-- Custom Icon backgrounds -->
-    <color name="icon_bg_blue">#1A2B83FF</color>
-    <color name="icon_bg_green">#1A2B83FF</color>
-    <color name="icon_bg_purple">#1A2B83FF</color>
-    <color name="icon_bg_yellow">#1A2B83FF</color>
+    <color name="icon_bg_blue">#1F8B5CF6</color>
+    <color name="icon_bg_green">#1F8B5CF6</color>
+    <color name="icon_bg_purple">#1F8B5CF6</color>
+    <color name="icon_bg_yellow">#1FFFA48A</color>
 
     <!-- Switch states -->
     <color name="switch_thumb_on">#FFFFFF</color>
     <color name="switch_thumb_off">#FFFFFF</color>
     <color name="switch_track_on">@color/accent</color>
-    <color name="switch_track_off">#2E000000</color>
+    <color name="switch_track_off">#33796FA0</color>
 
     <!-- Segmented Control -->
-    <color name="segment_selected_bg">#12141A</color>
-    <color name="segment_selected_text">#FFFFFF</color>
+    <color name="segment_selected_bg">#E4DBFB</color>
+    <color name="segment_selected_text">#5B34B5</color>
     <color name="segment_default_bg">@android:color/transparent</color>
 
     <!-- Glass UI -->
-    <color name="bg_top">#E6F0FF</color>
-    <color name="bg_mid">#F3F6FB</color>
-    <color name="bg_bottom">#ECF2FA</color>
-    <color name="glow_a">#332B83FF</color>
-    <color name="glow_b">#2468B4FF</color>
-    <color name="glass_hi">#99FFFFFF</color>
-    <color name="glass_lo">#1AFFFFFF</color>
+    <color name="bg_top">#E3DCFF</color>
+    <color name="bg_mid">#F6F1F8</color>
+    <color name="bg_bottom">#E5EDF9</color>
+    <color name="glow_a">#80B7A5FF</color>
+    <color name="glow_b">#80FFB8A0</color>
+    <color name="glass_hi">#B3FFFFFF</color>
+    <color name="glass_lo">#33FFFFFF</color>
     <color name="dialog_bg">#FFFFFF</color>
-    <color name="nav_glass">#F2FFFFFF</color>
+    <color name="nav_glass">#E6FFFFFF</color>
+    <color name="glow_c">#66A9C4F0</color>
 </resources>
