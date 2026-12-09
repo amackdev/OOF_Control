@@ -59,6 +59,14 @@ object DeviceConfig {
     // ============ SYSTEM PATHS ============
     
     // Battery paths
+    /**
+     * True when the kernel and the Oplus charger HAL own the charge limit (chg_up_limit node): the HAL applies the
+     * limit from the OS charge-protection settings as a firmware charge hold. The app must then not enforce a
+     * limit itself with input_suspend (that makes the battery discharge), nor zero charge_control_limit (that
+     * wipes the thermal throttle level).
+     */
+    val kernelOwnsChargeLimit: Boolean by lazy { pathExistsSafe("/sys/class/qcom-battery/chg_up_limit") }
+
     val chargingPath: String
         get() {
             if (_chargingPath == null) {

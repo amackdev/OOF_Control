@@ -75,12 +75,15 @@ class SmartChargingService : Service() {
         serviceJob?.cancel()
         serviceScope.cancel()
 
-        // Resume charging on destroy — must complete before service is gone
-        try {
-            kotlinx.coroutines.runBlocking(Dispatchers.IO) {
-                ChargingController.resumeCharging()
-            }
-        } catch (_: Exception) { }
+        // Resume charging on destroy — must complete before service is gone. Only if this service suspended it:
+        // otherwise it would release an input suspend that the kernel or the HAL holds.
+        if (isChargingSuspended) {
+            try {
+                kotlinx.coroutines.runBlocking(Dispatchers.IO) {
+                    ChargingController.resumeCharging()
+                }
+            } catch (_: Exception) { }
+        }
         super.onDestroy()
     }
     
@@ -119,6 +122,15 @@ class SmartChargingService : Service() {
             // Get effective charge limit - prefer OS value if available, else use app setting
             val effectiveLimit = getEffectiveChargeLimit()
 
+            // With the Oplus charger HAL the limit is applied by the HAL as a firmware hold; the app only
+            // makes sure it did not leave the input suspended itself.
+            if (DeviceConfig.kernelOwnsChargeLimit) {
+                if (isChargingSuspended) {
+                    ChargingController.resumeCharging()
+                    isChargingSuspended = false
+                    Log.i(TAG, "Charging resumed - charge limit is handled by the charger HAL")
+                }
+            } else
             // Charge limit control - check resume FIRST before suspend
             if (effectiveLimit != null) {
                 val resumeThreshold = effectiveLimit - CHARGE_LIMIT_HYSTERESIS

@@ -24,8 +24,12 @@ object ChargingController {
 
     suspend fun setChargingCurrent(current: Int): Boolean = withContext(Dispatchers.IO) {
         try {
-            // First disable charge limit to allow current control
-            ShellExecutor.writeFile(DeviceConfig.BATTERY_CHARGE_LIMIT, "0")
+            // Older kernels: disable the charge-control limit first so the current can be set. Not with the Oplus
+            // charger HAL kernel: there charge_control_limit is the thermal throttle level (mi_thermald), and
+            // writing 0 would remove the throttle.
+            if (!DeviceConfig.kernelOwnsChargeLimit) {
+                ShellExecutor.writeFile(DeviceConfig.BATTERY_CHARGE_LIMIT, "0")
+            }
             // Then set the charging current
             ShellExecutor.writeFile(DeviceConfig.BATTERY_CURRENT, current.toString())
         } catch (e: Exception) {
