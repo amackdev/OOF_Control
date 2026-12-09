@@ -70,7 +70,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Maximum optimisation for high-workload scenarios."
+                    android:text="Heavy games throttle later (raises the gaming thermal limit). Thermal profiles switch automatically per app: games, social, video, camera, PiP."
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp"
                     android:layout_marginTop="2dp" />
@@ -97,27 +97,6 @@
             android:background="@drawable/card_bg_flat"
             android:padding="20dp"
             android:orientation="vertical">
-
-            <!-- Thermal Mode -->
-            <LinearLayout
-                android:id="@+id/card_thermal_mode"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:layout_marginEnd="16dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Gaming Thermal" android:textColor="@color/text_primary" android:textSize="15sp" android:fontFamily="sans-serif-medium" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Increased performance throttle limit" android:textColor="@color/text_secondary" android:textSize="12sp" android:layout_marginTop="2dp" />
-                </LinearLayout>
-                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switch_thermal_mode" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-            </LinearLayout>
-
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/glass_border" android:layout_marginVertical="16dp" />
 
             <!-- Touch Boost -->
             <LinearLayout
