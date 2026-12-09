@@ -154,7 +154,7 @@ class GameModeService : Service() {
             isRunning = true
             // Stay in the foreground: dropping it right away made this a plain background service that the OEM
             // background limits kill. The channel is minimal importance, so nothing is shown in the status bar.
-            startForeground(NOTIF_ID, buildSilentNotification())
+            ServiceNotification.startForeground(this)
             monitorHandler.post(pollRunnable)
             Log.i(TAG, "GameModeService started — UsageEvents polling at ${POLL_MS}ms")
         }
