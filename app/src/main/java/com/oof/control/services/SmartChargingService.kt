@@ -180,8 +180,11 @@ class SmartChargingService : Service() {
                 return UPDATE_INTERVAL
             }
 
-            // Fast charging - control current
-            val isFastCharging = ChargingController.isFastCharging()
+            // Fast charging - control current. Not with the Oplus charger stack: there the charge current is owned by
+            // mi_thermald (thermal_fcc_override writes constant_charge_current every couple of seconds) and the speed
+            // options live in the Battery settings / charger HAL; a second writer only gets overwritten within
+            // seconds and fights the thermal limit.
+            val isFastCharging = !DeviceConfig.kernelOwnsChargeLimit && ChargingController.isFastCharging()
             if (isFastCharging) {
                 val temp = BatteryController.getBatteryTemp()
                 val sportMode = ChargingController.getSportMode()
